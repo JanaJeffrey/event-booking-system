@@ -22,9 +22,16 @@ const isProduction = process.env.NODE_ENV === "production";
 const cookieOptions = {
   httpOnly: true,
   secure: isProduction,
-  sameSite: "lax" as const,
+  sameSite: isProduction ? ("none" as const) : ("lax" as const),
   path: "/",
   maxAge: 15 * 60 * 1000,
+};
+
+const clearCookieOptions = {
+  httpOnly: true,
+  secure: isProduction,
+  sameSite: isProduction ? ("none" as const) : ("lax" as const),
+  path: "/",
 };
 
 const setAccessCookie = (
@@ -175,12 +182,7 @@ export const logout = (
   _req: Request,
   res: Response
 ): void => {
-  res.clearCookie("accessToken", {
-    httpOnly: true,
-    secure: isProduction,
-    sameSite: "lax",
-    path: "/",
-  });
+  res.clearCookie("accessToken", clearCookieOptions);
 
   res.status(200).json({
     success: true,
@@ -316,12 +318,7 @@ export const deactivateAccount = async (
       parsed.data.password
     );
 
-    res.clearCookie("accessToken", {
-      httpOnly: true,
-      secure: isProduction,
-      sameSite: "lax",
-      path: "/",
-    });
+    res.clearCookie("accessToken", clearCookieOptions);
 
     res.status(200).json({
       success: true,
