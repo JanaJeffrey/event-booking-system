@@ -1,0 +1,156 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Manrope", sans-serif;
+
+  --color-brand: #c6a15b;
+  --color-brand-dark: #a98542;
+  --color-brand-light: #e5ce9d;
+  --color-accent: #e8d5ad;
+}
+
+:root {
+  font-family: "Manrope", sans-serif;
+  color-scheme: light;
+
+  --background: #f8f6f1;
+  --foreground: #191814;
+  --surface: #ffffff;
+  --surface-secondary: #f0ede5;
+  --border: #e7e1d5;
+  --muted: #817c70;
+
+  --primary: #b18d4c;
+  --primary-hover: #96733a;
+  --primary-foreground: #17140e;
+
+  --gold-soft: #f1e7d1;
+  --gold-border: #ddc99f;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #10100e;
+  --foreground: #f5f0e6;
+  --surface: #191916;
+  --surface-secondary: #23221d;
+  --border: #353229;
+  --muted: #aaa394;
+
+  --primary: #d4b477;
+  --primary-hover: #e5ce9d;
+  --primary-foreground: #17140e;
+
+  --gold-soft: #342d20;
+  --gold-border: #665333;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Manrope", sans-serif;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #c6a15b;
+  color: #17140e;
+}
+
+.container-width {
+  width: min(100% - 40px, 1280px);
+  margin-inline: auto;
+}
+
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, #a98542, #e5ce9d);
+}
+
+.brand-text {
+  background: linear-gradient(135deg, #a98542, #e5ce9d);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+}
+
+.gold-border {
+  border: 1px solid var(--gold-border);
+}
+
+@media (max-width: 640px) {
+  .container-width {
+    width: min(100% - 28px, 1280px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
